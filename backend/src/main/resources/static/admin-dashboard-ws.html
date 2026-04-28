@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard WS</title>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+
+<h2>ADMIN DASHBOARD</h2>
+
+<ul>
+    <li>Total: <span id="total">0</span></li>
+    <li>OPEN: <span id="open">0</span></li>
+    <li>IN_PROGRESS: <span id="progress">0</span></li>
+    <li>RESOLVED: <span id="resolved">0</span></li>
+    <li>CLOSED: <span id="closed">0</span></li>
+</ul>
+
+<button onclick="connect()">Connect</button>
+
+<script>
+    function connect() {
+
+      const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkByc2Rlc2suY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzY5NDUyNjA3LCJleHAiOjE3Njk0NTYyMDd9.zBbTJkQSCfQ6OJ0K-dGR6goG0VgRJv2xVzArg3RMxeg";
+
+      const socket = new WebSocket("ws://localhost:8080/ws");
+      const stompClient = Stomp.over(socket);
+
+      stompClient.connect(
+        { Authorization: "Bearer " + token },
+        function () {
+
+          console.log("✅ ADMIN WS CONNECTED");
+
+          stompClient.subscribe(
+            "/topic/admin-counters",
+            function (msg) {
+              const d = JSON.parse(msg.body);
+
+              document.getElementById("total").innerText = d.total;
+              document.getElementById("open").innerText = d.open;
+              document.getElementById("progress").innerText = d.inProgress;
+              document.getElementById("resolved").innerText = d.resolved;
+              document.getElementById("closed").innerText = d.closed;
+            }
+          );
+
+          stompClient.subscribe(
+  "/topic/sla-breaches",
+  function (msg) {
+    const data = JSON.parse(msg.body);
+    alert(
+      "🚨 SLA BREACH\n" +
+      "Ticket #" + data.ticketId +
+      "\nPriority: " + data.priority
+    );
+  }
+);
+
+
+
+        }
+      );
+    }
+</script>
+
+</body>
+</html>

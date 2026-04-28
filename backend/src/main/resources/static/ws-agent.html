@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agent WS Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+
+<h3>Agent WebSocket Test</h3>
+<button onclick="connect()">Connect</button>
+
+<script>
+    function connect() {
+
+      const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZ2VudEByc2Rlc2suY29tIiwicm9sZSI6IkFHRU5UIiwiaWF0IjoxNzY5NDUwMzI4LCJleHAiOjE3Njk0NTM5Mjh9.udaympndCnnkNlBXZC9uDNfiLRtnbI6KKWOsC6OIeME";
+
+      const socket = new WebSocket("ws://localhost:8080/ws");
+      const stompClient = Stomp.over(socket);
+
+      stompClient.connect(
+        { Authorization: "Bearer " + token },
+        function () {
+
+          console.log("✅ Agent WS connected");
+
+          // 📩 TICKET ASSIGNED
+          stompClient.subscribe(
+            "/user/queue/notifications",
+            function (msg) {
+              alert(msg.body);
+              console.log("ASSIGNED:", msg.body);
+            }
+          );
+
+          // 🔔 TICKET STATUS
+          stompClient.subscribe(
+            "/user/queue/ticket-status",
+            function (msg) {
+              const data = JSON.parse(msg.body);
+              alert(
+                "Ticket #" + data.ticketId +
+                " changed: " +
+                data.oldStatus + " → " + data.newStatus
+              );
+            }
+          );
+
+          // 💬 TICKET COMMENTS
+          stompClient.subscribe(
+            "/user/queue/ticket-comments",
+            function (msg) {
+              const data = JSON.parse(msg.body);
+              alert(
+                "💬 New Comment on Ticket #" + data.ticketId +
+                "\nBy: " + data.commentedBy +
+                "\nMessage: " + data.message
+              );
+            }
+          );
+        }
+      );
+    }
+</script>
+
+</body>
+</html>

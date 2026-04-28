@@ -1,0 +1,12 @@
+package com.rsdesk.common.exception;
+
+public enum ErrorCode {
+
+    VALIDATION_ERROR,
+    AUTHENTICATION_FAILED,
+    ACCESS_DENIED,
+    RESOURCE_NOT_FOUND,
+    DATA_INTEGRITY_VIOLATION,
+    METHOD_NOT_ALLOWED,
+    INTERNAL_SERVER_ERROR
+}

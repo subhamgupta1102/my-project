@@ -1,0 +1,19 @@
+-- === AUDIT FIELDS ===
+
+-- Tickets
+ALTER TABLE rsd_tickets
+ADD COLUMN IF NOT EXISTS created_by VARCHAR(255),
+ADD COLUMN IF NOT EXISTS updated_by VARCHAR(255);
+
+-- Ticket comments
+ALTER TABLE rsd_ticket_comments
+ADD COLUMN IF NOT EXISTS created_by VARCHAR(255),
+ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP,
+ADD COLUMN IF NOT EXISTS updated_by VARCHAR(255);
+
+-- Ticket attachments
+ALTER TABLE rsd_ticket_attachments
+ADD COLUMN IF NOT EXISTS created_at TIMESTAMP,
+ADD COLUMN IF NOT EXISTS created_by VARCHAR(255),
+ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP,
+ADD COLUMN IF NOT EXISTS updated_by VARCHAR(255);

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin WS Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+
+<button onclick="connect()">Connect Admin</button>
+
+<script>
+    function connect() {
+
+      const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkByc2Rlc2suY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzY5NDUwMzY1LCJleHAiOjE3Njk0NTM5NjV9.pUWLFK8_ctZbz5vIkS038nFAV5XTm_Iw90tCGT8_EBU";
+
+      const socket = new WebSocket("ws://localhost:8080/ws");
+      const stompClient = Stomp.over(socket);
+
+      stompClient.debug = console.log;
+
+      stompClient.connect(
+        { Authorization: "Bearer " + token },
+        function () {
+          console.log("✅ ADMIN CONNECTED");
+
+          stompClient.subscribe(
+            "/topic/ticket-status",
+            function (msg) {
+              const data = JSON.parse(msg.body);
+              alert(
+                "ADMIN UPDATE\nTicket #" +
+                data.ticketId +
+                " " + data.oldStatus +
+                " → " + data.newStatus
+              );
+            }
+          );
+        },
+        function (err) {
+          console.error("❌ WS ERROR", err);
+        }
+      );
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+-- Ticket core table already exists
+-- Reserved for future ticket schema changes
