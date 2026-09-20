@@ -1,0 +1,76 @@
+<div class="layout" [class.sidebar-collapsed]="isCollapsed">
+
+  <div class="sidebar" [class.collapsed]="isCollapsed">
+
+    <div>
+      <div class="top-section">
+        <h3 class="brand" *ngIf="!isCollapsed">RSDESK</h3>
+        <button class="collapse-btn" (click)="toggleSidebar()">☰</button>
+      </div>
+
+      <!-- Session -->
+      <div class="session-box" *ngIf="loginTime && !isCollapsed">
+        <p><strong>Current:</strong> {{ loginTime | date:'shortTime' }}</p>
+        <p><strong>Last:</strong> {{ lastLoginAt | date:'shortTime' }}</p>
+        <p><strong>Duration:</strong></p>
+        <p class="timer">{{ sessionDuration }}</p>
+      </div>
+
+      <nav>
+        <a routerLink="create-ticket"
+           routerLinkActive="active"
+           [attr.title]="isCollapsed ? 'Create Ticket' : null">
+          📝 <span *ngIf="!isCollapsed">Create Ticket</span>
+        </a>
+
+     <!--  <a routerLink="update-ticket"
+           routerLinkActive="active"
+           [attr.title]="isCollapsed ? 'Update Ticket' : null">
+          ✏️ <span *ngIf="!isCollapsed">Update Ticket</span>
+        </a> -->
+
+        <a routerLink="assigned-ticket"
+           routerLinkActive="active"
+           [attr.title]="isCollapsed ? 'Assigned Tickets' : null">
+          📂 <span *ngIf="!isCollapsed">Assigned Tickets</span>
+        </a>
+
+        <a *ngIf="isAdmin()"
+           routerLink="create-user"
+           routerLinkActive="active"
+           [attr.title]="isCollapsed ? 'Create User' : null">
+          👤 <span *ngIf="!isCollapsed">Create User</span>
+        </a>
+      </nav>
+    </div>
+
+    <button class="btn-primary logout-btn"
+            (click)="logout()"
+            [attr.title]="isCollapsed ? 'Logout' : null">
+      🚪 <span *ngIf="!isCollapsed">Logout</span>
+    </button>
+
+  </div>
+
+  <div class="content">
+   <div class="page-header">
+  <h2>Dashboard</h2>
+
+  <div class="header-actions">
+    <button class="theme-toggle" (click)="toggleTheme()">
+      <span *ngIf="!isDarkMode">🌙</span>
+      <span *ngIf="isDarkMode">☀️</span>
+    </button>
+
+    <div class="user-badge">
+      {{ auth.getRoles()[0] }}
+    </div>
+  </div>
+</div>
+
+    <div class="page-body">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>
